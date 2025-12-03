@@ -52,7 +52,7 @@ app.post("/api/upload", upload.single("image"), async (req, res) => {
 
 app.get("/api/images", async (req,res) => {
   try {
-    const images = (await Image.find()).toSorted({ createdAt: -1}).lean();
+    const images = await Image.find().sort({ createdAt: -1}).lean();
     res.json(images);
   } catch (err) {
     console.error(err);
@@ -74,7 +74,7 @@ app.delete("/api/images/:id", async (req, res) => {
     await del(image.url, {
       token: process.env.BLOB_READ_WRITE_TOKEN,
     });
-    
+
     // MongoDB에서 문서 삭제
     await Image.findByIdAndDelete(id);
 
